@@ -10,3 +10,21 @@ The following table is a quick reference between the terminology used between th
 | index        | index       | Map to a database index, such as primary key, unique index |
 | reference    | foreign key | Map to a database foreign key                              |
 | entity entry | data row    | Map to a predefined data row                               |
+
+# Define Schema
+## Schema
+A database schema is defined through a YAML file. It contains two required properties:
+1. **name** - The name of the schema; it doesn't have to match the actual database schema name, but it is recommended to do so.
+2. **entities** - A set of entity definitions. At least one entity is required. Entities with the same name are considered duplicates, which will cause an error.
+The following is a sample schema with name "text" and an entity "country"
+```yaml
+name: test
+entities:
+  - name: country
+    properties:
+      - name: "id"
+        type: "sequence"
+        index:
+          id: 0
+```
+
