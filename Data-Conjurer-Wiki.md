@@ -28,4 +28,10 @@ entities:
         index:
           id: 0
 ```
-
+This schema definition is equivalent to the a MySQL schema "test" with the following structure 
+```sql
+CREATE TABLE `country` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`id`)
+);
+``` 
