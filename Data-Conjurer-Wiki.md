@@ -35,3 +35,36 @@ CREATE TABLE `country` (
   PRIMARY KEY (`id`)
 );
 ``` 
+## Entity
+Entity presents a definition of a database table. It contains two properties: name and properties. Both properties are required for a valid definition.
+1. **name** - The name of the entity; it doesn't have to match the actual database table name, but it is recommended to do so.
+2. **Properties** - A set of property definitions. Each property can be mapped to a database column.
+Following is a sample entity definition
+```yaml
+  - name: country
+    properties:
+      - name: "id"
+        type: "sequence"
+        index:
+          id: 0
+      - name: "name"
+        type: "text"
+        constraints:
+          - type: size
+            min: 0
+            max: 20
+      - name: "code"
+        type: "text"
+        constraints:
+          - type: length
+            max: 2
+```
+The above entity definition can be used to generate data for the following MySQL table
+```sql
+CREATE TABLE `country` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(20) NOT NULL,
+  `code` char(2) NOT NULL,
+  PRIMARY KEY (`id`)
+)
+```
