@@ -137,3 +137,32 @@ With above index definition, same five entries generated in the regular index ex
   {"product_id": 2, "order_id": 3}
 ]
 ```
+#### Non Circular Index
+A non circular index treat each index entry as a branch of a graph. Each branch has a direction from parent to child, a qualifier value 1 identifies a parent while 2 identifies a child. A newly generated index is accepted only the following two conditions are met:
+1. The new branch won't create a circle with existing values, for example [1, 1] creates a circle to itself, [1, 2] [2, 1] creates another circle.
+2. The new branch won't create a multiple parents for the same child. For example, [{"parent_id": 1, "child_id": 3}, {"parent_id": 2, "child_id": 3}] creates a multiple parents situation where child_id 3 has two parent_id 1 and 2.
+
+A common usage of non circular index is to use with linked reference to create a tree structure, such as FB type comments.
+**Sample non circular index** 
+```yaml
+properties:
+  - name: "product_id"
+    type: "sequence"
+    index:
+      id: 1
+      type: 2
+      qualifier: 1
+  - name: "order_id"
+    type: "sequence"
+    index:
+      id: 1
+      type: 1
+      qualifier: 2
+```
+In this case, the five generated index entries will be reduced to the following
+```json
+[
+  {"product_id": 2, "order_id": 1},
+  {"product_id": 2, "order_id": 3}
+]
+```
