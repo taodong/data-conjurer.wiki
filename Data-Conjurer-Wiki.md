@@ -68,3 +68,26 @@ CREATE TABLE `country` (
   PRIMARY KEY (`id`)
 )
 ```
+## Property
+Property is an abstraction of a database column. It has four properties:
+1. **name** - A (column) name to identify the property
+2. **type** - A predefined data type for generation
+3. **index** - A unique constraint enforced on one or multiple properties under same entity, can be used to define database primary key or unique index
+4. **constraints** -  A list of `Constraint` definition to provide rules for the data generation
+5. **reference** - The way to identify a value is provided by another entity. It's how a database foreign key is defined.
+### Type
+The following five property types can be used for this tool
+| Type     | Description                                                   |
+|----------|---------------------------------------------------------------|
+| sequence | An auto incremental number, by default starting at 0.         |
+| text     | Any text value                                                |
+| number   | Any decimal number value, such as 100, -54 or 99.99           |
+| date     | A date value, the output format is "yyyy-MM-dd"               |
+| datetime | A date time value, the output format is "yyyy-MM-dd HH:mm:ss" |
+### Index
+An index definition contains three parts: id, type and qualifier.
+1. **id** - id should be a non-negative integer. The property is used as primary key when its value is 0 which will generate sequence starting with 1 when the property type is `sequence`
+2. **type** - An integer number, allowed value are 0(regular index), 1(set index) and 2 (non circular index). 
+3. **qualifier** - An integer used for `non circular index`, allowed value is 1 and 2.
+#### Regular Index
+An regular index only enforce unique combination.  
