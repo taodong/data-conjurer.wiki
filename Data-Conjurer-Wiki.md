@@ -90,7 +90,7 @@ An index definition contains three parts: id, type and qualifier.
 2. **type** - An integer number, allowed value are 0(regular index), 1(set index) and 2 (non circular index). 
 3. **qualifier** - An integer used for `non circular index`, allowed value is 1 and 2.
 #### Regular Index
-An regular index only enforce unique combination.
+A regular index only enforce unique combination.
 **Sample regular index ** 
 ```yaml
 properties:
@@ -110,6 +110,30 @@ The above definition allows the following combination of product_id and order_id
   {"product_id": 2, "order_id": 1},
   {"product_id": 1, "order_id": 2},
   {"product_id": 2, "order_id": 3},
-  {"product_id": 3, "order_id": 2},
+  {"product_id": 3, "order_id": 2}
+]
+```
+#### Set Index
+A set index enforces the unique combination regardless of element order. Values of [1, 2] and [2, 1] are treated as the same value.
+**Sample set index ** 
+```yaml
+properties:
+  - name: "product_id"
+    type: "sequence"
+    index:
+      id: 1
+      type: 1
+  - name: "order_id"
+    type: "sequence"
+    index:
+      id: 1
+      type: 1
+```
+With above index definition, same five entries generated in the regular index example will be reduced to the following three
+```json
+[
+  {"product_id": 1, "order_id": 1},
+  {"product_id": 2, "order_id": 1},
+  {"product_id": 2, "order_id": 3}
 ]
 ```
