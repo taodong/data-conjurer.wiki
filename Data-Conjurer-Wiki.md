@@ -166,3 +166,5 @@ In this case, the five generated index entries will be reduced to the following
   {"product_id": 2, "order_id": 3}
 ]
 ```
+### Constraints
+Constraints define rules when generating data, e.g. maximum or minimum length of a string.
