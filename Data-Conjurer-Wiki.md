@@ -167,4 +167,20 @@ In this case, the five generated index entries will be reduced to the following
 ]
 ```
 ### Constraints
-Constraints define rules when generating data, e.g. maximum or minimum length of a string.
+Constraints define rules when generating data, e.g. maximum or minimum length of a string. A constraint can be defined in schema or data plan. It's recommended to define database schema related constrains within schema and all other purpose constraints with data plan.
+The following table lists all supported constraints and their usages:
+| Name        | Compatible Type      | Description                           |
+|-------------|----------------------|---------------------------------------|
+| category    | text                 | A pre-formatted text, such as email   |
+| char_group  | text                 | A predefined character group          |
+| correlation | date, datetime, date | An expression or function             |
+| duration    | date, datetime       | A date time range                     |
+| length      | text                 | A fixed length text value             |
+| precision   | number               | A decimal places of a number          |
+| range       | number               | A range for integral part of a number |
+| size        | text                 | A variant length text value           |
+
+⚠️ Constraints applied to a non-compatible type are ignored
+#### Category
+Category is a constraint that a predefined data provider is used to generate certain desired text value, such as name, email or address.
+
