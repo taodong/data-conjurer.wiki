@@ -254,3 +254,32 @@ For example, the following code generates texts combining Hiragana, Katakana and
         - "ea_katakana"
         - "arabic_numerals"
 ```
+#### Correlation
+Correlation instructs the tool to generate value by applying rules to existing values of other properties of same entity. Correlation works for number, date and datetime type properties. A correlation has three properties:
+1. **type** - the value needs to be "correlation"
+2. **properties** - A set of properties used in calculation
+3. **formula** - A formula for calculation
+
+The expression evaluator of project [EvalEx](https://github.com/ezylang/EvalEx) is used to process formulas, you may need to refer to its document for supported functions. For date or datetime, we provide two extra functions:
+| Function        | Description                                                               | Example             |
+|-----------------|---------------------------------------------------------------------------|---------------------|
+| TIME_AFTER      | Generate a date/datetime after a given value but before 10 years from now | TIME_AFTER(p1)      |
+| PAST_TIME_AFTER | Generate a date/datetime after a given value but before current time      | PAST_TIME_AFTER(p1) |
+
+Examples
+1. The following code applies the sum of "p1" and "p2" as the value of property "p3"
+```yaml
+- name: "p3"
+  constraints:
+    - type: "correlation"
+      properties: ["p1", "p2"]
+      formula: "p1 + p2"
+```
+2. The following code generate a past date time later than the value of "user_created"
+```yaml
+- name: "created"
+  constraints:
+    - type: "correlation"
+      properties: ["user_created"]
+      formula: "PAST_TIME_AFTER(user_created)"
+```
