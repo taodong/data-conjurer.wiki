@@ -266,7 +266,7 @@ The expression evaluator of project [EvalEx](https://github.com/ezylang/EvalEx) 
 | TIME_AFTER      | Generate a date/datetime after a given value but before 10 years from now | TIME_AFTER(p1)      |
 | PAST_TIME_AFTER | Generate a date/datetime after a given value but before current time      | PAST_TIME_AFTER(p1) |
 
-Examples
+**Examples**
 1. The following code applies the sum of "p1" and "p2" as the value of property "p3"
 ```yaml
 - name: "p3"
@@ -282,4 +282,42 @@ Examples
     - type: "correlation"
       properties: ["user_created"]
       formula: "PAST_TIME_AFTER(user_created)"
+```
+#### Duration
+Duration defines a date range where the generated date or date time needs to be within. Duration has three properties:
+1. **type** - the value should be "duration"
+2. **start** - the earliest time mark.
+3. **end** - the latest time mark.
+
+A time mark consists of six properties: year, month (1 - 12), day, hour (0 - 23), minute and second, those are used to define the time boundary with the most accuracy at second level.
+
+Examples
+1. The following code generates a date time between 03/01/2023 00:00:00 and 11/10/2023 14:05:30
+```yaml
+- name: "created"
+  type: "datetime"
+  constraints:
+    - type: duration
+      start:
+        year: 2023
+        month: 3
+        day: 1
+      end:
+        year: 2023
+        month: 11
+        day: 10
+        hour: 14
+        minute: 5
+        second: 30
+```
+2. The following code generates a date between 04/22/2023 and today
+```yaml
+- name: "created"
+  type: "date"
+  constraints:
+    - type: duration
+      start:
+        year: 2023
+        month: 4
+        day: 22
 ```
