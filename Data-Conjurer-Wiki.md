@@ -321,3 +321,44 @@ Examples
         month: 4
         day: 22
 ```
+#### Length
+Length instructs tool to generate fixed length text. It has two properties:
+1. **type** - value is "length"
+2. **max** - the character size needed
+
+The following code generates a two letter text for "code"
+```yaml
+- name: "code"
+  type: "text"
+  constraints:
+    - type: length
+      max: 2
+```
+#### Precision
+Precision is used to define the decimal places of a generated number. A number type property without precision constraint, only integer will be generated. It has two properties:
+1. **type** - value should be "precision"
+2. **max** - maximum decimal places. Its value is an integer between 0 and 10
+
+The following code generates a number of two digits for "price"
+```yaml
+- name: "price"
+  type: "number"
+  constraints:
+    - type: "precision"
+      max: 2
+```
+#### Range
+Range constraint is to define a number value range. It has three properties which one of "min" and "max" could be optional.
+1. type - its value should be "range"
+2. min - an inclusive minimum value
+3. max - an exclusive maximum value
+
+the following code generates an integer between 1 and 998 for "price"
+```yaml
+- name: "price"
+  type: "number"
+  constraints:
+    - type: "range"
+        min: 1
+        max: 999
+```
