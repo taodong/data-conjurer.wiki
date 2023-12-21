@@ -362,3 +362,18 @@ the following code generates an integer between 1 and 998 for "price"
         min: 1
         max: 999
 ```
+#### Size
+Constraint size is used to generate text within given length range. It contains three properties, in those one of "min" and "max" may be optional.
+1. **type** - its value is "size"
+2. **min** - An inclusive minimum length
+3. **max** - An exclusive maximum length
+
+The following code generates a random text of size between 2 and 19 for "comment"
+```yaml
+      - name: "comment"
+        type: "text"
+        constraints:
+          - type: size
+            min: 2
+            max: 20
+```
