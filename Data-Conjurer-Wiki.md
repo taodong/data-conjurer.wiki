@@ -175,6 +175,7 @@ The following table lists all supported constraints and their usages:
 | char_group  | text                 | A predefined character group          |
 | correlation | date, datetime, date | An expression or function             |
 | duration    | date, datetime       | A date time range                     |
+| interval    | sequence             | An interval of a sequence             |
 | length      | text                 | A fixed length text value             |
 | precision   | number               | A decimal places of a number          |
 | range       | number               | A range for integral part of a number |
@@ -320,6 +321,21 @@ Examples
         year: 2023
         month: 4
         day: 22
+```
+#### Interval
+An interval defines the base and leap when generate a sequence. It has three properties:
+1. **type** - value is "interval"
+2. **base** - the starting integer value of the sequence, default is 1
+3. **leap** - integer to define the value difference between two sequence number. It's required.
+
+The following code generates a sequence starts with 3 and increasing 2 each time. The output is 3, 5, 7, 9 ...
+```yaml
+- name: "id"
+type: "sequence"
+constraints:
+  - type: "interval"
+    base: 3
+    leap: 2
 ```
 #### Length
 Length instructs tool to generate fixed length text. It has two properties:
