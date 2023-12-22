@@ -91,7 +91,8 @@ An index definition contains three parts: id, type and qualifier.
 3. **qualifier** - An integer used for `non circular index`, allowed value is 1 and 2.
 #### Regular Index
 A regular index only enforce unique combination.
-**Sample regular index ** 
+
+**Sample regular index** 
 ```yaml
 properties:
   - name: "product_id"
@@ -144,6 +145,7 @@ A non circular index treat each index entry as a branch of a graph. Each branch 
 2. The new branch won't create a multiple parents for the same child. For example, [{"parent_id": 1, "child_id": 3}, {"parent_id": 2, "child_id": 3}] creates a multiple parents situation where child_id 3 has two parent_id 1 and 2.
 
 A common usage of non circular index is to use with linked reference to create a tree structure, such as FB type comments.
+
 **Sample non circular index** 
 ```yaml
 properties:
