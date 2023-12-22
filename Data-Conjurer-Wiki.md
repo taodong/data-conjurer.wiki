@@ -115,7 +115,8 @@ The above definition allows the following combination of product_id and order_id
 ```
 #### Set Index
 A set index enforces the unique combination regardless of element order. Values of [1, 2] and [2, 1] are treated as the same value.
-**Sample set index ** 
+
+**Sample set index** 
 ```yaml
 properties:
   - name: "product_id"
