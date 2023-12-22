@@ -79,7 +79,7 @@ Property is an abstraction of a database column. It has four properties:
 The following five property types can be used for this tool
 | Type     | Description                                                   |
 |----------|---------------------------------------------------------------|
-| sequence | An auto incremental number, by default starting at 0.         |
+| sequence | An auto incremental number, by default starting at 1.         |
 | text     | Any text value                                                |
 | number   | Any decimal number value, such as 100, -54 or 99.99           |
 | date     | A date value, the output format is "yyyy-MM-dd"               |
