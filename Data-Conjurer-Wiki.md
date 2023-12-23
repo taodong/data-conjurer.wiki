@@ -396,3 +396,8 @@ The following code generates a random text of size between 2 and 19 for "comment
             min: 2
             max: 20
 ```
+### Reference
+Instead of generating values, a **reference** applies an existing property value from another entity. Reference has three properties:
+1. **entity** - required. It defines the target entity
+2. **property** - required. It defines the target property
+3. **linked** - optional. When reference multiple properties of the same entity, it allows values used are from the same record.
