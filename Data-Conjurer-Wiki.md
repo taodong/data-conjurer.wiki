@@ -458,3 +458,10 @@ plan:
     - entity: "city"
       count: 100
 ```
+#### Entity Data
+An entity data element provides guidance to the tool on how to generate data for each entity. It has the following properties:
+1. **entity** - The name of targeted entity
+2. **dataId** - An optional but unique non-negative number, default is 0. It's used when multiple batches of data with different rules are needed for the same entity. For example, if there is a `user` table with a `country` column, we can use two entity data definitions, one entity data generates 100 `US` user and the other generates 50 `UK` user.
+3. **count** - A positive number to define how many records are needed
+4. **properties** - A list of property control element which provides extra details how the data is required for each property
+5. **entries** - It defines user provided entries used in data generation
