@@ -428,3 +428,15 @@ Examples
         property: "created"
         linked: "id"
 ```
+## Define Data Plan
+A data plan instructs the tool that how the data is generated against targeted schema. Defining using a YAML format, it contains two parts:
+1. plan - A required property which defines how many records are generated for each entity and any extra data requirements
+2. output - An optional property to tailor the output data, such as hide columns or alias
+
+Sample data plan yaml layout
+```
+plan:
+	...
+output:
+	...
+```
