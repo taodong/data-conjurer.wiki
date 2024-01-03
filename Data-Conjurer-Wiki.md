@@ -428,10 +428,10 @@ Examples
         property: "created"
         linked: "id"
 ```
-## Define Data Plan
-A data plan instructs the tool that how the data is generated against targeted schema. Defining using a YAML format, it contains two parts:
-1. plan - A required property which defines how many records are generated for each entity and any extra data requirements
-2. output - An optional property to tailor the output data, such as hide columns or alias
+## Define Data Generation Plan
+A data generation plan instructs the tool that how the data is generated against targeted schema. Defining using a YAML format, it contains two parts:
+1. **plan** - A required property which defines how many records are generated for each entity and any extra data requirements
+2. **output** - An optional property to tailor the output data, such as hide columns or alias
 
 Sample data plan yaml layout
 ```
@@ -439,4 +439,22 @@ plan:
 	...
 output:
 	...
+```
+### Data Plan
+Data plan has three first level elements
+1. **name** - name of the data plan, it can be any text
+2. **schema** - the targeted schema, its value has to match the name defined in the schema yaml
+3. **data** - a list of entity data definitions. Each element in this list matches one entity in schema. If there is no match element for a defined entity, no data is generated for that entity.
+
+**Example**
+1. The following code defines a data plan named as `hw-plan` which generates data against schema `test`. It requests 10 records for `country` table and 100 records for `city` table.
+```yaml
+plan:
+  name: "hw-plan"
+  schema: "test"
+  data:
+    - entity: "country"
+      count: 10
+    - entity: "city"
+      count: 100
 ```
