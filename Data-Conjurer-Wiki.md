@@ -465,3 +465,13 @@ An entity data element provides guidance to the tool on how to generate data for
 3. **count** - A positive number to define how many records are needed
 4. **properties** - A list of property control element which provides extra details how the data is required for each property
 5. **entries** - It defines user provided entries used in data generation
+
+**Examples**
+1. The following code create two batch of record for the city, the first one contains 10 records and the second contains 5 records
+```yaml
+- entity: "city"
+  count: 10
+- entity: "city"
+  dataId: 1
+  count: 5
+```
