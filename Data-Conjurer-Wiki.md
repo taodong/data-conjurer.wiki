@@ -495,3 +495,11 @@ An entity data element provides guidance to the tool on how to generate data for
   dataId: 1
   count: 5
 ```
+##### Property Input Control
+Property input control is used to list extra specifications of property data generation. It has five properties:
+1. name - target property name. It's required.
+2. values - a list of property value distribution, for example, 30 percent of the value generated would be null
+3. defaultValue - a String presentation of a default value for target property
+4. referenceStrategy - if the target property is a reference property. It defines how the referenced values are applied. The available strategies are either `random` or `loop`. If it's not set, random strategy is used.
+5. constraints - a list of extra constraints to be applied to this property. For details of defining constraints please refer to [Constraints](#Constraints) section.
+
