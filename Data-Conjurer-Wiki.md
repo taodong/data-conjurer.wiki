@@ -205,7 +205,7 @@ A category definition includes four properties
 | type       | constraint type                                                                                                                                  | Fixed value:"category"                                                |
 | name       | name of the provider                                                                                                                             | name, address or email                                                |
 | qualifier  | It used to extract part of the output.  For example, if name generated "Mark Twain", only "Mark" will be used when qualifier is set to firstname | Please refer to previous table for allowed qualifies of each category |
-| locale     | Desired local                                                                                                                                    | String value using BCP 47 formart                                     |
+| locale     | Desired local                                                                                                                                    | String value using BCP 47 format. When generating country name, the locale needs to have a country part after the language such as "en-US", "ja-JP"                                      |
 | compoundId | integer type compound id. default value is 0                                                                                                                                 | If an entity has two properties with same category name and compound id, the same value will be applied to both properties. Otherwise a different values will be applied                                                |
 
 **Examples**
