@@ -159,7 +159,7 @@ properties:
     type: "sequence"
     index:
       id: 1
-      type: 1
+      type: 2
       qualifier: 2
 ```
 In this case, the five generated index entries will be reduced to the following
