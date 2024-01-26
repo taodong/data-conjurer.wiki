@@ -503,3 +503,39 @@ Property input control is used to list extra specifications of property data gen
 4. **referenceStrategy** - if the target property is a reference property. It defines how the referenced values are applied. The available strategies are either `random` or `loop`. If it's not set, random strategy is used.
 5. **constraints** - a list of extra constraints to be applied to this property. For details of defining constraints please refer to [Constraints](#Constraints) section.
 
+###### Default Value
+A predefined default value will be applied with the following rules:
+1. If the target property has a given value in `data.entries`, the default value is ignored when generating those entries.
+2. If `values` are defined, the default value is ignored when generating all the records within the percentage defined in `values`.
+3. The default value will be applied to all records not covered by rule 1 and 2.
+
+###### Values
+Values are a list of percentage distribution will provide granular control to applying predefined values. It has two properties
+1. **values** - a set of String presentation of the desired values. A number value needs to be enclosed within double quotes. If there are more than one value given, the values are randomly applied.
+2. **weight** - a double value to define the record percentage to be applied. Each weight value should in the range of (0, 1] and the total weight of all values shouldn't be more than 1. For example, if the weight is 0.1 and total records generated are 100, there are about 10 records will apply the given value. However the weight is not a precisely guaranteed. 
+
+**Examples**
+1. The following code assigns the value "CLOSED" to 10% of the generated records, "RETURNED" to 15% of the records, and "PROCESSING" to the remaining records in the "status" column.
+```yaml
+properties:
+  - name: "status"
+    values:
+      - values:
+          - "CLOSED"
+        weight: 0.1
+      - values:
+          - "RETURNED"
+        weight: 0.15
+    defaultValue: "PROCESSING"
+```
+2. The following code assigns the value "CLOSED" or "RETURNED" to 25% of the records and "PROCESSING" to the remaining records in the "status" column.
+```yaml
+properties:
+  - name: "status"
+    values:
+      - values:
+          - "CLOSED"
+          - "RETURNED"
+        weight: 0.25
+    defaultValue: "PROCESSING"
+```
