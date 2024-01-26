@@ -562,3 +562,11 @@ The following code uses the three records defined under entries first then gener
       - ["tv_2", "desc_2", "elect00002", "1"]
       - ["hp_win", "a computer", "comp000001", "2"]
 ```
+### Output Control
+The `output` section enables two post data generation operations to tailor the final output files. For each entity, it allows to hide certain properties or output properties using alias. Hereto `entities` under `output` is a list of entities to be altered.
+
+For each entity element, there are two sub-properties:
+1. name - name of the targeted entity
+2. properties - a list of property output control
+
+#### Property Output Control
