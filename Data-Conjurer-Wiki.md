@@ -539,3 +539,26 @@ properties:
         weight: 0.25
     defaultValue: "PROCESSING"
 ```
+##### Entries
+Entries allows user to apply predefined records to the generation process. All the records defined under `entries` will be applied orderly prior to any data generation. For example, if 11 records are defined under `entries`, and the desired record number is 10, the first 10 records will be used. However if the desired number is 100, the tool will apply all 11 records first then generate the remaining 89 records.
+
+Entries contains the following two properties:
+1. **properties** - a list of property names which values will be assigned. The tool will generate values for properties not listed when applying the records. 
+2. **values** - a list of records to be used. Each records defined should have the same number of value defined in `properties`.
+
+**Example**
+The following code uses the three records defined under entries first then generates 7 remaining for `product` table.
+```yaml
+- entity: "product"
+  count: 10
+  entries:
+    properties:
+      - "name"
+      - "desc"
+      - "sku"
+      - "category_id"
+    values:
+      - ["tv_1", "desc_1", "elect00001", "1"]
+      - ["tv_2", "desc_2", "elect00002", "1"]
+      - ["hp_win", "a computer", "comp000001", "2"]
+```
