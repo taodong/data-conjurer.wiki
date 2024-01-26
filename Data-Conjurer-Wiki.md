@@ -570,3 +570,22 @@ For each entity element, there are two sub-properties:
 2. properties - a list of property output control
 
 #### Property Output Control
+Property output control has three properties:
+1. **name** - name of the target property
+2. **hide** - optional boolean value, default is false. When set, the target property is ignored in the output SQL statement.
+3. **alias** - optional String value. When set, the given alias will be used in the output SQL statement.
+
+**Examples**
+The following code hides `created_date` when generating insert statement for `post` table and uses `user` instead of `user_id` as the column name when creating insert SQL statement for `comment` table.
+```yaml
+output:
+    entities:
+      - name: "post"
+        properties:
+          - name: "created_date"
+            hide: true
+      - name: "comment"
+        properties:
+          - name: "user_id"
+            alias: "user"
+```
