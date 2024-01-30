@@ -169,11 +169,14 @@ In this case, the five generated index entries will be reduced to the following
   {"product_id": 2, "order_id": 3}
 ]
 ```
+#### Ordered Non Circular Index
+TODO: ...
 ### Constraints
 Constraints define rules when generating data, e.g. maximum or minimum length of a string. A constraint can be defined in schema or data plan. It's recommended to define database schema related constrains within schema and all other purpose constraints with data plan.
 The following table lists all supported constraints and their usages:
 | Name        | Compatible Type      | Description                           |
 |-------------|----------------------|---------------------------------------|
+| chain       | number, datetime, date | A Markov chain on records generated in sequence   |
 | category    | text                 | A pre-formatted text, such as email   |
 | char_group  | text                 | A predefined character group          |
 | correlation | date, datetime, date | An expression or function             |
@@ -185,6 +188,9 @@ The following table lists all supported constraints and their usages:
 | size        | text                 | A variant length text value           |
 
 ⚠️ Constraints applied to a non-compatible type are ignored
+#### Chain
+It enforces a Markov chain to all the targeted property value based on the record generating sequence.
+TODO:...
 #### Category
 Category is a constraint that a predefined data provider is used to generate certain desired text value, such as name or address.
 The tool provides the following categories
@@ -589,3 +595,20 @@ output:
           - name: "user_id"
             alias: "user"
 ```
+# Miscellaneous
+## Key Words
+### Null Value
+The key word used to define a null value is `<?null?>`. The tool will covert this key word into `null` when output sql statements.
+
+**Example**
+The following code sets `null` to `product_category.desc` about 70% records generated. 
+```yaml
+- entity: "product_category"
+  count: 50
+  properties:
+    - name: "desc"
+      values:
+        - values:
+            - "<?null?>"
+          weight: 0.7
+``` 
