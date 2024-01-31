@@ -87,7 +87,7 @@ The following five property types can be used for this tool
 ### Index
 An index definition contains three parts: id, type and qualifier.
 1. **id** - id should be a non-negative integer. The property is used as primary key when its value is 0 which will generate sequence starting with 1 when the property type is `sequence`
-2. **type** - An integer number, allowed value are 0(regular index), 1(set index), 2 (non circular index), 3 (ordered non circular index) and 4 (distinct element value index). 
+2. **type** - An integer number, allowed value are 0(regular index), 1(set index), 2 (non circular index), 3 (ordered non circular index) and 4 (distinct element index). 
 3. **qualifier** - An integer. When applying to `non circular index` or `ordered non circular index`, the allowed values are 1 and 2. When applying to `distinct element value index`, the allowed value is 1.
 #### Regular Index
 A regular index only enforce unique combination.
@@ -196,6 +196,30 @@ Sample outputs
   {"product_id": 2, "order_id": 3},
 ]
 ```
+#### Distinct Element Index
+Distinct element index does not allow properties with same value to be created. To add a property to the check, `qualifier` is set to 1. If no properties with `qualifier` are found, distinct element index works same as regular index.
+
+⚠️ The tool assumes that properties marked by `qualifier` have the same data type. To simplify the data type check, the string values of desired property are used to guarantee the unique. 
+
+**Example**
+
+The following code will generate bi-direction links between `from` and `to` except no same value of `from` and `to` is allowed.
+```yaml
+properties:
+  - name: "from"
+    type: "sequence"
+    index:
+      id: 2
+      type: 4
+      qualifier: 1
+  - name: "to"
+    type: "sequence"
+    index:
+      id: 2
+      type: 4
+      qualifier: 1
+```
+
 ### Constraints
 Constraints define rules when generating data, e.g. maximum or minimum length of a string. A constraint can be defined in schema or data plan. It's recommended to define database schema related constrains within schema and all other purpose constraints with data plan.
 The following table lists all supported constraints and their usages:
