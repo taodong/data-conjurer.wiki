@@ -166,7 +166,7 @@ In this case, the five generated index entries will be reduced to the following
 ```json
 [
   {"product_id": 2, "order_id": 1},
-  {"product_id": 2, "order_id": 3},
+  {"product_id": 2, "order_id": 3}
 ]
 ```
 #### Ordered Non Circular Index
@@ -193,7 +193,7 @@ properties:
 Sample outputs
 ```json
 [
-  {"product_id": 2, "order_id": 3},
+  {"product_id": 2, "order_id": 3}
 ]
 ```
 #### Distinct Element Index
@@ -220,6 +220,14 @@ properties:
       qualifier: 1
 ```
 
+Sample outputs
+```json
+[
+  {"from": 2, "to": 3},
+  {"from": 3, "to": 2}
+]
+```
+
 ### Constraints
 Constraints define rules when generating data, e.g. maximum or minimum length of a string. A constraint can be defined in schema or data plan. It's recommended to define database schema related constrains within schema and all other purpose constraints with data plan.
 The following table lists all supported constraints and their usages:
@@ -238,8 +246,32 @@ The following table lists all supported constraints and their usages:
 
 ⚠️ Constraints applied to a non-compatible type are ignored
 #### Chain
-It enforces a Markov chain to all the targeted property value based on the record generating sequence.
-TODO:...
+It enforces a Markov chain to all the targeted property value based on the record generating sequence. Chain is defined with four properties:
+1. **type** - the value needs to be "chain"
+2. **seed** - a positive number which defines the base value difference between two adjacent values.
+3. **direction** - how the value is changed. When set to 0, the next element can either increase or decrease the previous value, when set to 1, value always increases, and when set to -1, value always decreases
+4. **style** - defines how the seed is used to generate next number: same value of seed is applied when set to 0, a random number between 0 and `seed` is applied when set to 1, and a Gaussian random with `μ = seed` for value 2.
+
+⚠️ When using Gaussian random, the values used will be tween 0 and `2 * seed` to avoid possible value overflow.
+
+**Example**
+
+The following code generates chain of values for `date` beginning at 12/05/2023 00:00:00 with 8 seconds incremental value.
+```yaml
+- name: "date"
+  type: "datetime"
+  constraints:
+    - type: "duration"
+      start:
+        year: 2023
+        month: 12
+        day: 5
+    - type: "chain"
+      seed: 8000
+      direction: 1
+      style: 0
+```
+
 #### Category
 Category is a constraint that a predefined data provider is used to generate certain desired text value, such as name or address.
 The tool provides the following categories
