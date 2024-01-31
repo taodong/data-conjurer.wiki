@@ -87,8 +87,8 @@ The following five property types can be used for this tool
 ### Index
 An index definition contains three parts: id, type and qualifier.
 1. **id** - id should be a non-negative integer. The property is used as primary key when its value is 0 which will generate sequence starting with 1 when the property type is `sequence`
-2. **type** - An integer number, allowed value are 0(regular index), 1(set index) and 2 (non circular index). 
-3. **qualifier** - An integer used for `non circular index`, allowed value is 1 and 2.
+2. **type** - An integer number, allowed value are 0(regular index), 1(set index), 2 (non circular index), 3 (ordered non circular index) and 4 (distinct element value index). 
+3. **qualifier** - An integer. When applying to `non circular index` or `ordered non circular index`, the allowed values are 1 and 2. When applying to `distinct element value index`, the allowed value is 1.
 #### Regular Index
 A regular index only enforce unique combination.
 
@@ -166,11 +166,36 @@ In this case, the five generated index entries will be reduced to the following
 ```json
 [
   {"product_id": 2, "order_id": 1},
-  {"product_id": 2, "order_id": 3}
+  {"product_id": 2, "order_id": 3},
 ]
 ```
 #### Ordered Non Circular Index
-TODO: ...
+An ordered non circular index is a non circular index with one extra constraint which enforces the property value of any parent id is less than the value of child id. Please make sure the properties values of marked with parent id and child id are comparable before apply it.
+
+**Example**
+
+When applying the following code, the value of `product_id` will be less than `order_id`.  
+```yaml
+properties:
+  - name: "product_id"
+    type: "sequence"
+    index:
+      id: 1
+      type: 3
+      qualifier: 1
+  - name: "order_id"
+    type: "sequence"
+    index:
+      id: 1
+      type: 3
+      qualifier: 2
+```
+Sample outputs
+```json
+[
+  {"product_id": 2, "order_id": 3},
+]
+```
 ### Constraints
 Constraints define rules when generating data, e.g. maximum or minimum length of a string. A constraint can be defined in schema or data plan. It's recommended to define database schema related constrains within schema and all other purpose constraints with data plan.
 The following table lists all supported constraints and their usages:
