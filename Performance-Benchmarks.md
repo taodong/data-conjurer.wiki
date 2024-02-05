@@ -13,12 +13,12 @@ Performance test is to generate data for a social network with the following sce
 
 All test cases can be found under [performance](https://github.com/taodong/data-conjurer/tree/main/performance) folder
 ## Test Result
-| Network Person Count | Records Generated | Generation Seconds |
-|----------------------|-------------------|-------------------|
-| 10                   | 485               | 10                |
-| 100                  | 4850              | 98                |
-| 1000                 | 48500             | 961               |
-| 10000                | 472500            | 9396              |
+| Network Person Count | Records Generated | Generation Seconds | Max Collision Per Entity |
+|----------------------|-------------------|--------------------|--------------------------|
+| 10                   | 485               | 10                 |                          |
+| 100                  | 4850              | 98                 |                          |
+| 1000                 | 48500             | 961                |                          |
+| 10000                | 472500            | 9396               | 396                      |
 ## Conclusion
 1. Time cost presents a linear pattern when records number increased with the same complexity.
 2. Ordered non circle index with linked value suffers higher collision rates at 10K user level. Chained comments had to be reduced to 5% to meet 1000 max collision setting. 
