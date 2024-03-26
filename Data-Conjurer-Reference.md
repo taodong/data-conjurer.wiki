@@ -84,6 +84,8 @@ The following five property types can be used for this tool
 | number   | Any decimal number value, such as 100, -54 or 99.99           |
 | date     | A date value, the output format is "yyyy-MM-dd"               |
 | datetime | A date time value, the output format is "yyyy-MM-dd HH:mm:ss" |
+| time     | A time value, the output format is "HH:mm:ss"                 |
+
 ### Index
 An index definition contains three parts: id, type and qualifier.
 1. **id** - id should be a non-negative integer. The property is used as primary key when its value is 0 which will generate sequence starting with 1 when the property type is `sequence`
@@ -236,7 +238,7 @@ The following table lists all supported constraints and their usages:
 | chain       | number, datetime, date | A Markov chain on records generated in sequence   |
 | category    | text                 | A pre-formatted text, such as email   |
 | char_group  | text                 | A predefined character group          |
-| correlation | date, datetime, date | An expression or function             |
+| correlation | number, datetime, date, time | An expression or function             |
 | duration    | date, datetime       | A date time range                     |
 | interval    | sequence             | An interval of a sequence             |
 | length      | text                 | A fixed length text value             |
@@ -370,6 +372,8 @@ Correlation instructs the tool to generate value by applying rules to existing v
 1. **type** - the value needs to be "correlation"
 2. **properties** - A set of properties used in calculation
 3. **formula** - A formula for calculation
+
+⚠️ When using correlation, the property name can't contain mathematical operators such as dash, you need to use alias feature if your column name includes them.
 
 The expression evaluator of project [EvalEx](https://github.com/ezylang/EvalEx) is used to process formulas, you may need to refer to its document for supported functions. For date or datetime, we provide two extra functions:
 | Function        | Description                                                               | Example             |
